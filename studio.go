@@ -17,7 +17,6 @@ import (
 	"html/template"
 	"io/fs"
 	"log/slog"
-	"net"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -25,6 +24,7 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/SORNISITH/kit"
 	themeui "github.com/SORNISITH/theme-ui"
 	"github.com/gin-gonic/gin"
 )
@@ -99,22 +99,7 @@ func (m *Module) Init() error {
 }
 
 // local [Private]: allows a browser on this computer, not behind a proxy and not with the name of another site.
-func local(c *gin.Context) bool {
-	for _, name := range []string{"X-Forwarded-For", "X-Real-IP", "Forwarded", "CF-Connecting-IP"} {
-		if c.GetHeader(name) != "" {
-			return false
-		}
-	}
-	loopback := func(address string) bool {
-		host, _, err := net.SplitHostPort(address)
-		if err != nil {
-			host = strings.Trim(address, "[]")
-		}
-		ip := net.ParseIP(host)
-		return host == "localhost" || ip != nil && ip.IsLoopback()
-	}
-	return loopback(c.Request.RemoteAddr) && loopback(c.Request.Host)
-}
+func local(c *gin.Context) bool { return kit.Local(c.Request) }
 
 // Design [Public]: reads one saved design.
 func (m *Module) Design(name string) (*Design, error) {
