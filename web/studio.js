@@ -110,6 +110,7 @@ function size() {
   if (fitted) zoom = Math.min(1, (stage.clientWidth - 48) / screen);
   view.style.width = screen + 'px'; view.style.transform = `scale(${zoom})`;
   const high = Math.max(page().body?.offsetHeight || 0, 480);
+  stage.style.background = getComputedStyle(page().body).backgroundColor; // no sheet, only the crop marks show where the page ends
   view.style.height = high + 'px'; $('sheet').style.width = screen * zoom + 'px'; $('sheet').style.height = high * zoom + 'px';
   $('fit').textContent = Math.round(zoom * 100) + '%';
   for (const b of document.querySelectorAll('[data-screen]')) b.setAttribute('aria-pressed', +b.dataset.screen === screen);

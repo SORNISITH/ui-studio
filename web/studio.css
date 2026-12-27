@@ -13,7 +13,10 @@ nav,aside{background:var(--panel);overflow:auto}nav{padding:12px;border-right:1p
 #library section{margin-top:16px}#library div{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
 #library button{display:grid;gap:3px;justify-items:center;padding:10px 4px;font-weight:500;font-size:12px;text-align:center;background:var(--head);border-color:transparent;cursor:grab;user-select:none;touch-action:none;overflow-wrap:anywhere}#library button:hover{border-color:var(--primary)}#library button span{font-size:19px;line-height:1.2;color:var(--primary)}#library p{color:var(--muted);margin-top:7px}
 #stage{overflow:auto;padding:24px;display:grid;justify-content:safe center;align-content:start}
-#sheet{position:relative;background:var(--panel);box-shadow:0 2px 18px rgb(0 0 0/.14)}#view{position:absolute;inset:0 auto auto 0;border:0;transform-origin:0 0}
+#sheet{position:relative;outline:1px solid #8a94a04d}
+/* crop marks */
+#sheet::before{content:"";position:absolute;inset:-20px;pointer-events:none;--mark:linear-gradient(#8a94a0,#8a94a0);background:var(--mark) 0 19px/14px 1px,var(--mark) 100% 19px/14px 1px,var(--mark) 0 calc(100% - 19px)/14px 1px,var(--mark) 100% calc(100% - 19px)/14px 1px,var(--mark) 19px 0/1px 14px,var(--mark) 19px 100%/1px 14px,var(--mark) calc(100% - 19px) 0/1px 14px,var(--mark) calc(100% - 19px) 100%/1px 14px;background-repeat:no-repeat}
+#view{position:absolute;inset:0 auto auto 0;border:0;transform-origin:0 0}
 #cover{position:absolute;inset:0;cursor:default;user-select:none}#cover div{position:absolute;pointer-events:none}
 #hover{border:1px dashed var(--pick)}#pick{border:2px solid var(--pick)}#pick b{position:absolute;left:-2px;bottom:100%;padding:1px 7px;font-size:11px;font-weight:600;white-space:nowrap;color:#fff;background:var(--pick)}#pick.in b{bottom:auto;top:0}
 #pick i{position:absolute;right:-6px;top:50%;width:10px;height:26px;margin-top:-13px;border:2px solid #fff;background:var(--pick);pointer-events:auto;cursor:ew-resize;touch-action:none}#line{background:#e0551f}
