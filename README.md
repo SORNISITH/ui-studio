@@ -70,11 +70,21 @@ uistudio.Config{Prefix: "/design", Dir: "my-designs", Owner: "github.com/you"}
   "nodes": [
     {"type": "navigation", "flow": "row", "keep": true, "padY": 14, "padX": 24, "nodes": [{"type": "link", "text": "Home", "href": "/"}]},
     {"type": "frame", "name": "plans", "flow": "grid", "columns": 3, "gap": 20, "padY": 64, "padX": 24, "nodes": [
-      {"type": "frame", "back": "panel", "border": true, "round": 16, "padY": 24, "padX": 24, "nodes": [{"type": "heading", "text": "Free"}]}
+      {"type": "frame", "back": "panel", "border": true, "padY": 24, "padX": 24, "nodes": [{"type": "heading", "text": "Free"}]}
     ]}
   ]
 }
 ```
+
+Layers in the list on the right:
+
+| Layer | Tag | Is |
+| --- | --- | --- |
+| 1 | *root* | the page, the ground |
+| 2 | *template* | a block on the page; `layout-ui` can move it |
+| 3 and more | *edit* | the elements inside a block |
+
+Corners are square. Round ones: "Round corners" of an element, or a theme with `theme-ui`.
 
 ## API
 
