@@ -1,0 +1,61 @@
+[
+  {"group": "Blocks", "items": [
+    {"label": "Navigation", "icon": "▔", "node": {"type": "navigation", "name": "navigation", "flow": "row", "keep": true, "gap": 20, "padY": 14, "padX": 24, "align": "center", "justify": "between", "back": "panel", "nodes": [
+      {"type": "link", "name": "logo", "text": "My shop", "href": "/", "size": 20, "bold": true},
+      {"type": "frame", "name": "links", "flow": "row", "keep": true, "gap": 20, "align": "center", "nodes": [
+        {"type": "link", "text": "Products", "href": "#products"}, {"type": "link", "text": "Prices", "href": "#prices"}, {"type": "link", "text": "Contact", "href": "#contact"}]}]}},
+    {"label": "Hero", "icon": "★", "node": {"type": "frame", "name": "hero", "padY": 88, "padX": 24, "gap": 20, "align": "center", "textAlign": "center", "nodes": [
+      {"type": "badge", "text": "New this week"}, {"type": "heading", "level": 1, "text": "Say what you do in one line", "size": 56},
+      {"type": "text", "text": "One or two sentences that tell visitors why it is good for them.", "size": 19, "color": "muted", "width": "620"},
+      {"type": "frame", "flow": "row", "keep": true, "gap": 12, "justify": "center", "nodes": [{"type": "button", "text": "Start now", "look": "primary", "href": "#contact"}, {"type": "button", "text": "Learn more", "href": "#products"}]}]}},
+    {"label": "Text and image", "icon": "◧", "node": {"type": "frame", "name": "about", "flow": "grid", "columns": 2, "padY": 64, "padX": 24, "gap": 48, "align": "center", "nodes": [
+      {"type": "frame", "gap": 16, "nodes": [{"type": "heading", "text": "Tell your story"}, {"type": "text", "text": "Write what makes your shop or service special.", "color": "muted"}, {"type": "button", "text": "Read more", "href": "#contact"}]},
+      {"type": "image", "text": "Photo of the shop", "height": 320, "round": 16, "width": "fill"}]}},
+    {"label": "Three cards", "icon": "▥", "node": {"type": "frame", "name": "products", "padY": 64, "padX": 24, "gap": 28, "nodes": [
+      {"type": "heading", "text": "Popular products"},
+      {"type": "frame", "flow": "grid", "columns": 3, "gap": 20, "nodes": [
+        {"type": "frame", "back": "panel", "border": true, "round": 16, "nodes": [{"type": "image", "text": "Product", "height": 180, "width": "fill"}, {"type": "frame", "padY": 18, "padX": 18, "gap": 6, "nodes": [{"type": "heading", "level": 3, "text": "Green tea"}, {"type": "text", "text": "$4.50", "color": "muted"}]}]},
+        {"type": "frame", "back": "panel", "border": true, "round": 16, "nodes": [{"type": "image", "text": "Product", "height": 180, "width": "fill"}, {"type": "frame", "padY": 18, "padX": 18, "gap": 6, "nodes": [{"type": "heading", "level": 3, "text": "Coffee beans"}, {"type": "text", "text": "$9.00", "color": "muted"}]}]},
+        {"type": "frame", "back": "panel", "border": true, "round": 16, "nodes": [{"type": "image", "text": "Product", "height": 180, "width": "fill"}, {"type": "frame", "padY": 18, "padX": 18, "gap": 6, "nodes": [{"type": "heading", "level": 3, "text": "Palm sugar"}, {"type": "text", "text": "$3.20", "color": "muted"}]}]}]}]}},
+    {"label": "Numbers", "icon": "#", "node": {"type": "frame", "name": "numbers", "flow": "grid", "columns": 3, "padY": 40, "padX": 24, "gap": 20, "textAlign": "center", "back": "head", "nodes": [
+      {"type": "frame", "gap": 2, "nodes": [{"type": "text", "text": "120", "size": 36, "bold": true}, {"type": "text", "text": "Orders today", "color": "muted"}]},
+      {"type": "frame", "gap": 2, "nodes": [{"type": "text", "text": "48", "size": 36, "bold": true}, {"type": "text", "text": "New customers", "color": "muted"}]},
+      {"type": "frame", "gap": 2, "nodes": [{"type": "text", "text": "4.9", "size": 36, "bold": true}, {"type": "text", "text": "Stars", "color": "muted"}]}]}},
+    {"label": "Prices", "icon": "$", "node": {"type": "frame", "name": "prices", "padY": 64, "padX": 24, "gap": 28, "align": "center", "nodes": [
+      {"type": "heading", "text": "Choose a plan"},
+      {"type": "frame", "flow": "grid", "columns": 2, "gap": 20, "width": "760", "nodes": [
+        {"type": "frame", "back": "panel", "border": true, "round": 16, "padY": 28, "padX": 28, "gap": 14, "nodes": [{"type": "heading", "level": 3, "text": "Free"}, {"type": "text", "text": "$0", "size": 36, "bold": true}, {"type": "text", "text": "For one person", "color": "muted"}, {"type": "button", "text": "Start", "width": "fill", "href": "/register"}]},
+        {"type": "frame", "back": "panel", "border": true, "round": 16, "shadow": true, "padY": 28, "padX": 28, "gap": 14, "nodes": [{"type": "heading", "level": 3, "text": "Pro"}, {"type": "text", "text": "$12", "size": 36, "bold": true}, {"type": "text", "text": "For your team, each month", "color": "muted"}, {"type": "button", "text": "Buy Pro", "look": "primary", "width": "fill", "href": "/billing"}]}]}]}},
+    {"label": "Contact form", "icon": "✉", "node": {"type": "frame", "name": "contact", "padY": 64, "padX": 24, "align": "center", "nodes": [
+      {"type": "form", "name": "message-form", "href": "/api/contact", "width": "520", "back": "panel", "border": true, "round": 16, "padY": 28, "padX": 28, "gap": 16, "nodes": [
+        {"type": "heading", "text": "Write to us"}, {"type": "input", "name": "name", "text": "Name", "required": true}, {"type": "input", "name": "email", "text": "Email", "input": "email", "placeholder": "you@example.com", "required": true},
+        {"type": "textarea", "name": "message", "text": "Message", "required": true}, {"type": "button", "text": "Send", "look": "primary"}]}]}},
+    {"label": "Table", "icon": "▦", "node": {"type": "frame", "name": "orders", "padY": 40, "padX": 24, "gap": 16, "nodes": [
+      {"type": "frame", "flow": "row", "keep": true, "gap": 12, "align": "center", "justify": "between", "nodes": [{"type": "heading", "text": "Orders", "size": 22}, {"type": "button", "text": "New order", "look": "primary", "href": "#"}]},
+      {"type": "frame", "back": "panel", "border": true, "round": 12, "nodes": [{"type": "table", "items": ["Order | Customer | Total", "1001 | Ann | $24.00", "1002 | Dara | $9.50"]}]}]}},
+    {"label": "Footer", "icon": "▁", "node": {"type": "footer", "name": "footer", "flow": "row", "keep": true, "gap": 16, "padY": 24, "padX": 24, "justify": "between", "color": "muted", "size": 14, "nodes": [
+      {"type": "text", "name": "copyright", "text": "© 2026 My shop"}, {"type": "link", "name": "privacy", "text": "Privacy", "href": "/privacy"}]}}
+  ]},
+  {"group": "Layout", "items": [
+    {"label": "Column", "icon": "☰", "node": {"type": "frame", "name": "column", "gap": 12, "padY": 16, "padX": 16}},
+    {"label": "Row", "icon": "▯▯", "node": {"type": "frame", "name": "row", "flow": "row", "gap": 12, "padY": 16, "padX": 16, "align": "center"}},
+    {"label": "Grid", "icon": "⊞", "node": {"type": "frame", "name": "grid", "flow": "grid", "columns": 3, "gap": 16, "padY": 16, "padX": 16}},
+    {"label": "Card", "icon": "▢", "node": {"type": "frame", "name": "card", "gap": 10, "padY": 20, "padX": 20, "back": "panel", "border": true, "round": 16, "nodes": [{"type": "heading", "level": 3, "text": "Card"}, {"type": "text", "text": "Text of the card", "color": "muted"}]}},
+    {"label": "Form", "icon": "✎", "node": {"type": "form", "name": "form", "gap": 14, "padY": 16, "padX": 16}},
+    {"label": "Line", "icon": "—", "node": {"type": "divider"}}
+  ]},
+  {"group": "Elements", "items": [
+    {"label": "Heading", "icon": "H", "node": {"type": "heading", "text": "Heading"}},
+    {"label": "Text", "icon": "T", "node": {"type": "text", "text": "Write something here."}},
+    {"label": "Button", "icon": "▣", "node": {"type": "button", "text": "Button", "look": "primary"}},
+    {"label": "Link", "icon": "↗", "node": {"type": "link", "text": "Link", "href": "/"}},
+    {"label": "Image", "icon": "▨", "node": {"type": "image", "text": "What the image shows", "height": 200, "width": "fill"}},
+    {"label": "Badge", "icon": "●", "node": {"type": "badge", "text": "New"}}
+  ]},
+  {"group": "Fields", "items": [
+    {"label": "Input", "icon": "I", "node": {"type": "input", "name": "name", "text": "Name"}},
+    {"label": "Text area", "icon": "¶", "node": {"type": "textarea", "name": "note", "text": "Note"}},
+    {"label": "Select", "icon": "▾", "node": {"type": "select", "name": "size", "text": "Size", "items": ["Small", "Medium", "Large"]}},
+    {"label": "Checkbox", "icon": "☑", "node": {"type": "checkbox", "name": "agree", "text": "I agree"}}
+  ]}
+]

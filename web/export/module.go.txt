@@ -1,0 +1,89 @@
+// Package [[.Package]]:
+//
+//	err := [[.Package]].New([[.Package]].Config{Router: r}).Init()
+//
+// Routes: GET [[.Path]]
+// Custom: Config{Prefix: "/my-page", CSS: ":root{--primary:#7a1f3d}", Texts: map[string]string{"Save": "រក្សាទុក"}}
+package [[.Package]]
+
+import (
+	"bytes"
+	"embed"
+	"errors"
+	"fmt"
+	"html/template"
+	"net/http"
+	"strings"
+
+	"github.com/gin-gonic/gin"
+)
+
+//go:embed web
+var web embed.FS
+
+// Config [Public]: settings of the page.
+type Config struct {
+	Router gin.IRouter       // required
+	Prefix string            // "[[.Path]]" (default)
+	Title  string            // title of the window
+	Theme  string            // "auto" (default) | "light" | "dark"
+	Lang   string            // "en" (default)
+	CSS    string            // ":root{--primary:#a30}"
+	Texts  map[string]string // {"Save": "រក្សាទុក"}, text of the page -> your text
+}
+
+// Module [Public]: the page.
+type Module struct{ config Config }
+
+// New [Public]: creates the page.
+func New(config Config) *Module {
+	or := func(value *string, fallback string) {
+		if *value == "" {
+			*value = fallback
+		}
+	}
+	or(&config.Prefix, "[[.Path]]")
+	or(&config.Title, [[quote .Title]])
+	or(&config.Theme, "auto")
+	or(&config.Lang, "en")
+	return &Module{config}
+}
+
+// Init [Public]: checks the config and mounts the page.
+func (m *Module) Init() error {
+	c := m.config
+	if c.Router == nil {
+		return errors.New("[[.Module]]: Router is required")
+	}
+	if c.Theme != "auto" && c.Theme != "light" && c.Theme != "dark" {
+		return fmt.Errorf("[[.Module]]: unknown Theme %q", c.Theme)
+	}
+	base := c.Prefix
+	if group, ok := c.Router.(interface{ BasePath() string }); ok {
+		base = strings.TrimRight(group.BasePath(), "/") + base
+	}
+	text := func(s string) string {
+		if own, ok := c.Texts[s]; ok {
+			return own
+		}
+		return s
+	}
+	source, err := template.New("page.html").Funcs(template.FuncMap{"t": text}).ParseFS(web, "web/page.html")
+	if err != nil {
+		return fmt.Errorf("[[.Module]]: %w", err)
+	}
+	var page bytes.Buffer
+	if err := source.Execute(&page, map[string]any{"Title": c.Title, "Theme": c.Theme, "Lang": c.Lang, "CSS": template.CSS(c.CSS), "Base": strings.TrimRight(base, "/")}); err != nil {
+		return fmt.Errorf("[[.Module]]: %w", err)
+	}
+	css, err := web.ReadFile("web/page.css")
+	if err != nil {
+		return fmt.Errorf("[[.Module]]: %w", err)
+	}
+	c.Router.GET(c.Prefix, func(g *gin.Context) { g.Data(http.StatusOK, "text/html; charset=utf-8", page.Bytes()) })
+	c.Router.GET(strings.TrimRight(c.Prefix, "/")+"/web/page.css", func(g *gin.Context) {
+		g.Header("Cache-Control", "no-cache")
+		g.Data(http.StatusOK, "text/css; charset=utf-8", css)
+	})
+	return nil
+}

@@ -1,0 +1,3 @@
+[
+  {"method": "GET", "path": "/studio", "label": "Studio", "description": "Designs a page and exports it as a UI module.", "expect_status": 200, "expect_body": "UI studio"}
+]

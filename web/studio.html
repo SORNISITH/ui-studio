@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI studio</title>
+<link rel="icon" href="data:,">
+<style>{{.CSS}}</style>
+</head>
+<body>
+<header>
+<h1>UI studio</h1>
+<select id="design" aria-label="Design"></select>
+<button type="button" id="new">New</button>
+<span class="set"><button type="button" id="undo" title="Ctrl+Z">Undo</button><button type="button" id="redo" title="Ctrl+Shift+Z">Redo</button></span>
+<span class="set" role="group" aria-label="Screen"><button type="button" data-screen="1280">Desktop</button><button type="button" data-screen="820">Tablet</button><button type="button" data-screen="390">Phone</button></span>
+<span class="set" role="group" aria-label="Zoom"><button type="button" id="less" aria-label="Smaller">−</button><button type="button" id="fit" title="Fit to the window">100%</button><button type="button" id="more" aria-label="Bigger">+</button></span>
+<select id="theme" aria-label="Theme of the preview" title="Only the preview; the page takes the theme of your app"></select>
+<p id="state" role="status"></p>
+<button type="button" id="save" title="Ctrl+S">Save</button>
+<button type="button" id="export" class="main">Export module</button>
+</header>
+<nav aria-label="Components">
+<input id="find" type="search" placeholder="Find a component" aria-label="Find a component">
+<div id="library"></div>
+</nav>
+<main id="stage"><div id="sheet"><iframe id="view" title="Design"></iframe><div id="cover"><div id="hover" hidden></div><div id="pick" hidden><b></b><i hidden></i></div><div id="line" hidden></div></div></div></main>
+<aside aria-label="Settings">
+<section><h2>Layers</h2><div id="layers"></div></section>
+<section id="settings"></section>
+</aside>
+<div id="float" hidden></div>
+<dialog id="ask"><form method="dialog"><h2 id="ask_title"></h2><label>Name<input id="ask_name" required maxlength="60" pattern="[a-z][a-z0-9\-]*" autocomplete="off" title="Small letters, numbers and -"></label><p id="ask_note"></p><div class="row"><button class="main" value="ok">OK</button><button value="" formnovalidate>Cancel</button></div></form></dialog>
+<script>const DATA = {{.Data}};</script>
+<script type="module">{{.JS}}</script>
+</body>
+</html>

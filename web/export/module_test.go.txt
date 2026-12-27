@@ -1,0 +1,27 @@
+package [[.Package]]
+
+import (
+	"net/http/httptest"
+	"strings"
+	"testing"
+
+	"github.com/gin-gonic/gin"
+)
+
+func TestPage(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	r := gin.New()
+	if err := New(Config{Router: r.Group("/app"), Title: "My title"}).Init(); err != nil {
+		t.Fatal(err)
+	}
+	for path, want := range map[string]string{"/app[[.Path]]": "<title>My title</title>", "/app[[.Path]]/web/page.css": "--primary"} {
+		w := httptest.NewRecorder()
+		r.ServeHTTP(w, httptest.NewRequest("GET", path, nil))
+		if w.Code != 200 || !strings.Contains(w.Body.String(), want) {
+			t.Errorf("%s = %d, without %q", path, w.Code, want)
+		}
+	}
+	if New(Config{}).Init() == nil || New(Config{Router: r, Theme: "red"}).Init() == nil {
+		t.Error("a wrong config starts")
+	}
+}
