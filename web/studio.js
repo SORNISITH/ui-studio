@@ -20,8 +20,8 @@ function* walk(n = doc, path = '') { for (const [i, c] of (n.nodes || []).entrie
 const pathOf = node => { for (const [n, p] of walk()) if (n === node) return p; return null; };
 const slug = s => { const t = s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^[^a-z]+|-+$/g, '').slice(0, 60); return t; };
 // layerOf: the page is the ground, the blocks lie on it, their elements on the blocks.
-const LAYERS = [['root', 'The page itself, the ground for everything.'], ['template', 'A block of the page. Other modules can move it.'], ['edit', 'An element inside a block. Change it here.']];
-const layerOf = path => { const n = steps(path).length, [word, help] = LAYERS[Math.min(n, 2)]; return { tag: `layer ${n + 1} ${word}`, help }; };
+const LAYERS = [['Page', 'The page itself, the ground for everything.'], ['Section', 'A block of the page. Other modules can move it.'], ['Element', 'An element inside a section. Change it here.']];
+const layerOf = path => { const n = steps(path).length, [word, help] = LAYERS[Math.min(n, 2)]; return { tag: `L${n + 1} ${word}`, help }; };
 const title = n => n.name || (n.text ? n.text.slice(0, 26) : n.type);
 
 // fits: what can be inside what.

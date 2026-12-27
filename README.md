@@ -80,9 +80,9 @@ Layers in the list on the right:
 
 | Layer | Tag | Is |
 | --- | --- | --- |
-| 1 | *root* | the page, the ground |
-| 2 | *template* | a block on the page; `layout-ui` can move it |
-| 3 and more | *edit* | the elements inside a block |
+| L1 | Page | the page, the ground |
+| L2 | Section | a block on the page; `layout-ui` can move it |
+| L3 and more | Element | the elements inside a section |
 
 Corners are square. Round ones: "Round corners" of an element, or a theme with `theme-ui`.
 
