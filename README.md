@@ -1,5 +1,7 @@
 # ui-studio: Draw a page, export it as a UI module
 
+**[Example](https://sornisith.github.io/example/ui-studio)**
+
 A design editor for your browser, like Figma but with real HTML. You drag components onto the page, change them on the right, and export a complete Go UI module. The page fits phones and takes the theme of your app.
 
 ![ui-studio](screenshot.png)
