@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ui-studio example</title>
+<style>
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;font:15px/1.4 var(--nz-font,system-ui,sans-serif);background:var(--nz-bg,#f2f2f2);color:var(--nz-text,#222)}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:.6rem 1rem;background:var(--nz-panel,#fff);border-bottom:var(--nz-border,1px solid #ccc)}
+h1{margin:0;font-size:1.1rem}
+select{font:inherit;padding:.35rem .6rem;border:1px solid var(--nz-line,#ccc);background:var(--nz-panel,#fff);color:var(--nz-text,#222);border-radius:var(--nz-round,0)}
+a{color:var(--nz-primary,#1f5fa8)}
+iframe{flex:1;width:100%;border:0;background:var(--nz-panel,#fff)}
+</style>
+</head>
+<body>
+<header>
+  <h1>ui-studio <span style="color:var(--nz-muted,#636363);font-weight:normal">- edit the seeded "Pricing" design</span></h1>
+  <div>
+    <a href="/studio" target="_top">Open full page</a>
+    <label>Theme <select onchange="location='/?theme='+this.value"><option value="">Default</option>{{range .Themes}}<option value="{{.Name}}" {{if eq .Name $.Theme.Name}}selected{{end}}>{{.Name}}</option>{{end}}</select></label>
+  </div>
+</header>
+<iframe src="/studio" title="UI studio"></iframe>
+</body>
+</html>
